@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medical Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* ---- Global Styles ---- */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+    header {
+      background: #1976d2;
+      color: #fff;
+      padding: 15px 20px;
+      text-align: center;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh;
+    }
+    /* ---- Sidebar ---- */
+    .sidebar {
+      background: #1565c0;
+      color: #fff;
+      padding: 20px;
+    }
+    .sidebar h2 {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+    .sidebar a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .sidebar a:hover {
+      background: #0d47a1;
+    }
+    /* ---- Main ---- */
+    .main {
+      padding: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+    }
+    canvas {
+      width: 100% !important;
+      max-height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <header>🏥 Medical Dashboard</header>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Menu</h2>
+      <a href="#">Dashboard</a>
+      <a href="#">Patients</a>
+      <a href="#">Appointments</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <h2>Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Patients</h3>
+          <p>120 Active</p>
+        </div>
+        <div class="card">
+          <h3>Appointments</h3>
+          <p>32 Today</p>
+        </div>
+        <div class="card">
+          <h3>Doctors</h3>
+          <p>15 Available</p>
+        </div>
+        <div class="card">
+          <h3>Reports</h3>
+          <p>50 Generated</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:30px;">Charts</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Patients Growth</h3>
+          <canvas id="patientsChart"></canvas>
+        </div>
+        <div class="card">
+          <h3>Appointments Status</h3>
+          <canvas id="appointmentsChart"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JS + Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Patients Growth Chart
+    const ctx1 = document.getElementById('patientsChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [{
+          label: 'Patients',
+          data: [50, 60, 70, 90, 120, 150],
+          borderColor: '#1976d2',
+          backgroundColor: 'rgba(25,118,210,0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      }
+    });
+
+    // Appointments Status Chart
+    const ctx2 = document.getElementById('appointmentsChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: ['Completed', 'Pending', 'Cancelled'],
+        datasets: [{
+          data: [20, 8, 4],
+          backgroundColor: ['#43a047','#fbc
